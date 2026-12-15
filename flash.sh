@@ -1,0 +1,1 @@
+picotool load rp2040goshell.uf2 -x
