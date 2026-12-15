@@ -10,7 +10,7 @@ import (
 	"github.com/soypat/lfs"
 )
 
-func formatAndMountPico2(flashBD *InternalFlashBD) error {
+func formatAndMountPico(flashBD *InternalFlashBD) error {
 	_ = flashFS.Unmount()
 	flashFS = &lfs.FS{}
 
@@ -26,12 +26,12 @@ func initFS() error {
 
 	// 注册给 shell.go 的 format 命令使用
 	formatFSFunc = func() error {
-		return formatAndMountPico2(flashBD)
+		return formatAndMountPico(flashBD)
 	}
 
 	if err := flashFS.Mount(flashBD, lfsPageSize, blockSize, lfs.ModeRW); err != nil {
 		println("Mount failed, formatting flash...")
-		if err := formatAndMountPico2(flashBD); err != nil {
+		if err := formatAndMountPico(flashBD); err != nil {
 			panic("片内 Flash 格式化失败: " + err.Error())
 		}
 	}

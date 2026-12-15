@@ -7,11 +7,11 @@ import (
 	"machine"
 )
 
-// InternalFlashBD 将 Pico 2 片内 Flash 的尾部区域封装为 lfs.BlockDevice
+// InternalFlashBD 将 Pico 片内 Flash 的尾部区域封装为 lfs.BlockDevice
 type InternalFlashBD struct {
 	flash       machine.BlockDevice
 	offsetBytes int64 // 起始偏移地址（避开程序固件区）
-	eraseSize   int64 // 硬件最小擦除单元（RP2040 为 4096 字节）
+	eraseSize   int64 // 硬件最小擦除单元（RP2040/RP2350 为 4096 字节）
 }
 
 func NewInternalFlashBD(dev machine.BlockDevice, offsetBytes int64) *InternalFlashBD {

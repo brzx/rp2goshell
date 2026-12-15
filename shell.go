@@ -13,7 +13,7 @@ var (
 	cwd          = "/"
 	history      []string
 	shellOut     io.Writer    = os.Stdout // 默认输出到标准输出，板级启动时重定向至 machine.Serial
-	formatFSFunc func() error             // 由平台启动代码（board_pico2.go 或 shell_test.go）注入
+	formatFSFunc func() error             // 由平台启动代码（board_pico.go 或 shell_test.go）注入
 )
 
 const (
